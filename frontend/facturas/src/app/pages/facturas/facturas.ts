@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import {Facturas as serviciofac} from '../../services/facturas';
+import {jsPDF} from 'jspdf';
 @Component({
   imports: [CommonModule],
   selector: 'app-facturas',
@@ -30,6 +31,9 @@ export class Facturas implements OnInit {
         }
       }
     )
+  }
+  imprimir(){
+    window.print();
   }
   descargarPDF(id:any){
   }
