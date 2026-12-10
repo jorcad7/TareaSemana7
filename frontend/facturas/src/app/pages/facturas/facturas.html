@@ -1,1 +1,45 @@
-<p>facturas works!</p>
+<h2>Listado de facturas</h2>
+ 
+<table class="tabla">
+ 
+  <thead>
+<tr>
+<th>ID</th>
+<th>Numero de factura</th>
+<th>Fecha</th>
+<th>Cliente</th>
+<th>Subtotal</th>
+<th>IVA</th>
+<th>Total</th>
+<th>Acciones</th>
+</tr>
+</thead>
+ 
+  <tbody>
+ 
+    <tr *ngFor="let factura of facturas">
+ 
+      <td>{{ factura.id_factura }}</td>
+<td>{{ factura.numero_factura }}</td>
+<td>{{ factura.fecha_emision }}</td>
+<td>{{ factura.cliente }}</td>
+ 
+      <td>{{ factura.subtotal | currency:'USD' }}</td>
+<td>{{ factura.iva | currency:'USD' }}</td>
+<td>{{ factura.total | currency:'USD' }}</td>
+ 
+      <td>
+<button
+          class="btn-pdf"
+          (click)="descargarPDF(factura.id_factura)">
+ 
+          Descargar PDF
+ 
+        </button>
+</td>
+ 
+    </tr>
+ 
+  </tbody>
+ 
+</table>

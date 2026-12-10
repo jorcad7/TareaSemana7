@@ -1,5 +1,5 @@
 <?php
- 
+
 header("Access-Control-Allow-Origin: *");
 header("Access-Control-Allow-Methods: GET, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type");
@@ -16,9 +16,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
  
 function conectar() {
     $host = "localhost";
-    $bd = "facturacion_ecuador";
+    $bd = "factura_sexto";
     $usuario = "root";
-    $password = "root";
+    $password = "";
  
     return new PDO(
         "mysql:host=$host;dbname=$bd;charset=utf8mb4",
@@ -414,7 +414,7 @@ function iniciarAPI() {
         error_log($e->getMessage());
  
         responder([
-            "error" => "Error interno de la API"
+            "error" => $e->getMessage()
         ], 500);
     }
 }
