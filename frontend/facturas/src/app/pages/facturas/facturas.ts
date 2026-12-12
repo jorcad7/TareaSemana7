@@ -35,7 +35,9 @@ export class Facturas implements OnInit {
   imprimir(){
     window.print();
   }
+
   descargarPDF(id:any){
+    
   }
 
 }
